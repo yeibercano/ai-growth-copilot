@@ -1,22 +1,28 @@
-import { useState } from 'react'
 import { motion } from 'framer-motion'
+import { useRuns } from '@/context/RunsContext'
 import ArchitectureDiagram from '@/components/ArchitectureDiagram'
 import MetricsWidget from '@/components/MetricsWidget'
-
-type CaseStudyState = 'idle' | 'thinking' | 'done'
+import RunHistory from '@/components/RunHistory'
 
 export default function CaseStudy() {
-  const [state, setState] = useState<CaseStudyState>('idle')
-  const [insight, setInsight] = useState('')
+  const { addRun, updateRun } = useRuns()
 
   const runInsight = async () => {
-    setState('thinking')
-    setInsight('Analyzing user behavior...')
+    const run = addRun({
+      type: 'growth',
+      input: 'Analyze growth metrics',
+      output: '',
+      state: 'thinking',
+    })
+
+    updateRun(run.id, { state: 'thinking' })
 
     await new Promise((r) => setTimeout(r, 1200))
 
-    setState('done')
-    setInsight('Users drop off due to onboarding friction in step 2.')
+    updateRun(run.id, {
+      state: 'done',
+      output: 'Users drop off due to onboarding friction in step 2.',
+    })
   }
 
   return (
@@ -37,36 +43,29 @@ export default function CaseStudy() {
         <h2>Run AI Insight</h2>
         <button
           onClick={runInsight}
-          disabled={state === 'thinking'}
           style={{
             padding: '10px 20px',
-            background: state === 'thinking' ? '#ccc' : '#0066cc',
+            background: '#0066cc',
             color: '#fff',
             border: 'none',
             borderRadius: '4px',
-            cursor: state === 'thinking' ? 'not-allowed' : 'pointer',
+            cursor: 'pointer',
             fontSize: '14px',
             fontWeight: '500',
           }}
         >
-          {state === 'thinking' ? 'Thinking...' : 'Run Insight'}
+          Run Insight
         </button>
 
-        <p style={{ marginTop: 12 }}>Status: <strong>{state}</strong></p>
+        <p style={{ marginTop: 12 }}>
+          Tip: Use <kbd style={{ background: '#f0f0f0', padding: '2px 6px', borderRadius: '3px' }}>⌘K</kbd> to run
+          different insight types
+        </p>
+      </section>
 
-        {insight && (
-          <div
-            style={{
-              marginTop: 20,
-              padding: 20,
-              background: '#fff',
-              border: '1px solid #eee',
-              borderRadius: '4px',
-            }}
-          >
-            {insight}
-          </div>
-        )}
+      {/* Run History */}
+      <section>
+        <RunHistory />
       </section>
 
       {/* Architecture */}
