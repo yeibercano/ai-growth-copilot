@@ -94,7 +94,7 @@ export default function CaseStudy() {
       <section>
         <h2>Links</h2>
         <p>
-          <a href="https://github.com">GitHub Repo</a> | <a href="https://vercel.com">Live Demo</a>
+          <a href="https://github.com/yeibercano/ai-growth-copilot">GitHub Repo</a>
         </p>
       </section>
     </main>
